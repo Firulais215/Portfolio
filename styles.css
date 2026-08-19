@@ -109,6 +109,21 @@ p{
     
 }
 
+.container_2col{
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-between;
+    color: white;
+    max-width: 1520px;
+    border-radius: 20px;
+    padding-top: 20px;
+}
+
+.container_2col .container{
+    min-width: 40%;
+}
+
 h1{
     font-style: bold;
     text-align: center;
@@ -133,6 +148,53 @@ h2.subTitle{
 h2{
     
     color: white;
+}
+
+h3{
+    color: white;
+}
+
+/* Estilos de slider */
+.slider-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 20px 0;
+}
+
+.slider-viewport {
+    overflow: hidden;
+    width: 100%;
+    border-radius: 20px;
+}
+
+.slider-track {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.4s ease-in-out;
+}
+
+.slide-card {
+    min-width: 100%; /* 30% varias | 100% un slider */
+    box-sizing: border-box;
+}
+
+.slider-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: 10px;
+    width: 40px;
+    height: 70px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background 0.3s;
+}
+
+.slider-btn:hover {
+    background: #341E42;
 }
 
 .sobre_mi{
@@ -270,7 +332,10 @@ a:hover .icon {
         width: 40%;
     }
 
-    
+   .container_2col{
+    flex-direction: column;
+    gap: 10px;
+    }
 }
 
 @media (max-width:1024px){
@@ -301,7 +366,7 @@ a:hover .icon {
     }
 
     .container{
-        border-radius: 5%;
+        border-radius: 20px;
     }
 
     .nav{
