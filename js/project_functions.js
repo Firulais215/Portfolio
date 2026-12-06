@@ -20,6 +20,19 @@ async function cargarProyectos(rutaJson) {
       const card = document.createElement('div');
       card.className = 'container';
 
+      if (Array.isArray(proyecto.imagenes) && proyecto.imagenes.length > 0){
+        proyecto.imagenes.forEach((imagen) => {
+          const img = document.createElement('img');
+          img.src = typeof imagen === 'string' ? imagen : imagen.src;
+          img.alt = (typeof imagen === 'object' && imagen.alt) || proyecto.titulo || 'Imagen del proyecto';
+          img.className = 'card-header-img';
+          img.loading = 'lazy';
+
+          card.appendChild(img);
+        });
+      }
+      
+
       const titulo = document.createElement('h3');
       titulo.textContent = proyecto.titulo || '';
       card.appendChild(titulo);
@@ -29,12 +42,23 @@ async function cargarProyectos(rutaJson) {
       card.appendChild(desc);
 
       if (Array.isArray(proyecto.tecnologias) && proyecto.tecnologias.length > 0) {
-        const techs = document.createElement('p');
-        techs.textContent = `Tecnologías: ${proyecto.tecnologias.join(', ')}`;
-        card.appendChild(techs);
+        const techsContainer = document.createElement('div');
+        techsContainer.className = 'tech-badges';
+
+        proyecto.tecnologias.forEach((tech) => {
+          const badge = document.createElement('span');
+          badge.className = 'badge';
+          badge.textContent = tech;
+          techsContainer.appendChild(badge);
+        });
+        
+        card.appendChild(techsContainer);
       }
 
       if (Array.isArray(proyecto.enlaces) && proyecto.enlaces.length > 0) {
+        const hr = document.createElement('hr');
+        card.appendChild(hr);
+
         const linksBox = document.createElement('div');
         linksBox.style.display = 'flex';
         linksBox.style.flexWrap = 'wrap';
@@ -48,11 +72,18 @@ async function cargarProyectos(rutaJson) {
             a.rel = 'noopener noreferrer';
             a.style.textDecoration = 'none';
 
+            const img = document.createElement('img');
+            img.src = enlace.icon;
+            img.style.width = '20px';
+
             const button = document.createElement('div');
             button.className = 'btn';
             button.textContent = enlace.texto || enlace.url || 'Enlace';
-
+            button.style.gap = "5px";
+            
+            button.appendChild(img);
             a.appendChild(button);
+            
             linksBox.appendChild(a);
         });
 
