@@ -1,8 +1,5 @@
 window.onload= () =>{
-    // Log de prueba
-    console.log("prueba");
-
-    // Creación de funciones del Menú hamburguesa
+  // Creación de funciones del Menú hamburguesa
     let burgerButton = document.getElementById("burgerBtn");
     let navMenu = document.querySelector(".nav");
 
@@ -13,8 +10,7 @@ window.onload= () =>{
     // Actualización anual en Footer
     let year = document.getElementById("year");
     year.textContent = new Date().getFullYear();
-
-
+    
     // Efecto de ratón
     const card = document.getElementById('image-card');
 

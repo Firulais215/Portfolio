@@ -1,4 +1,16 @@
 window.onload= () =>{
+    // Creación de funciones del Menú hamburguesa
+    let burgerButton = document.getElementById("burgerBtn");
+    let navMenu = document.querySelector(".nav");
+
+    burgerButton.addEventListener("click",() => {
+        navMenu.classList.toggle('active');
+    });
+
+    // Actualización anual en Footer
+    let year = document.getElementById("year");
+    year.textContent = new Date().getFullYear();
+
     cargarProyectos('../data/proyectos.json');
 
 }
@@ -96,3 +108,16 @@ async function cargarProyectos(rutaJson) {
     console.error('Error al cargar proyectos:', error);
   }
 }
+
+// Control del Header dinámico
+window.addEventListener('scroll',() =>{
+  const navbar = document.querySelector('.nav-container');
+  if(window.scrollY > 60){
+    
+    //navbar.style.backgroundColor = '#341E42';
+   
+  } else {
+    //navbar.style.backgroundColor = 'transparent';
+    
+  }
+})
