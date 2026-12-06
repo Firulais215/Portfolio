@@ -7,12 +7,22 @@ html {
 }
 
 body{
+    position: relative;
     min-height: 100vh;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
     margin: 0;
-    background-image: linear-gradient(to bottom,#531E75,60%,#341E42);
     font-family: "DM Sans", sans-serif;
+    background-color: #341E42;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: linear-gradient(to bottom, #531E75 0%, #531E75 60%, #341E42 100%);
+    background-repeat: no-repeat;
+    transform: translateZ(0);
 }
 
 .wrapper{
