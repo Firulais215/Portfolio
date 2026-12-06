@@ -430,8 +430,9 @@ a:hover .icon {
     }
 
     .perfil-img{
-        margin-left: 30%;
+        margin: 0 auto;
         width: 40%;
+        height: auto;
     }
 
     .alt3D-container{
@@ -456,6 +457,7 @@ a:hover .icon {
         margin: 5px 0;
         padding-left: 5%;
         padding-right: 5%;
+        background-attachment: scroll;
     }
 
     h1{
@@ -486,9 +488,9 @@ a:hover .icon {
     }
 
     .perfil-img{
-        margin-left: 35%;
+        margin: 0 auto;
         width: 30%;
-        height: 30%;
+        height: auto;
     }
 
     .container{
