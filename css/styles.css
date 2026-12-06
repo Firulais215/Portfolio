@@ -13,7 +13,6 @@ body{
     margin: 0;
     background-image: linear-gradient(to bottom,#531E75,60%,#341E42);
     font-family: "DM Sans", sans-serif;
-    
 }
 
 .wrapper{
@@ -22,8 +21,35 @@ body{
     padding: 0 25%;
 }
 
+h1{
+    font-style: bold;
+    text-align: center;
+    color: white;
+    font-size: 35px;
+}
+
+h2.subTitle{
+    text-align: center;
+    font-size: 27px;
+}
+
+h2{
+    
+    color: white;
+}
+
+h3{
+    color: white;
+}
+
 p{
     font-size: 18px;
+}
+
+a{
+    color: #ffffff;
+    font-weight: bold;
+    text-decoration: none;
 }
 
 .nav-container{
@@ -78,8 +104,6 @@ p{
     justify-content: center;
     list-style-type: none;
     text-decoration: none;
-    
-    
 }
 
 .nav li{
@@ -88,7 +112,6 @@ p{
     border-radius: 50px;
     border: 1px solid rgba(255, 255, 255, 0.1);
     padding: 16px;
-    
     transition: transform .4s, background .2s;
 }
 
@@ -106,60 +129,66 @@ p{
     border: 1px solid rgba(255, 255, 255, 0.1);
     color: white;
     max-width: 1520px;
-    padding: 20px;
+    padding: 25px;
     border-radius: 20px;
     
 }
 
-.container_2col{
+#proyectosGrid{
+    margin-top: 20px;
+}
+
+#proyectosGrid.container_2col {
     display: flex;
-    flex-direction: row;
-    align-items: stretch;
-    justify-content: space-between;
-    color: white;
-    max-width: 1520px;
-    border-radius: 20px;
-    padding-top: 20px;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
-.container_2col .container{
-    min-width: 40%;
+#proyectosGrid.container_2col > .container {
+    flex: 1 1 calc(50% - 10px);
+    box-sizing: border-box;
+    min-width: 0;
 }
 
-h1{
-    font-style: bold;
-    text-align: center;
-    color: white;
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 16px;
+    transition: transform .4s, background .2s;
 }
 
-h2.subTitle{
-    text-align: center;
+.btn:hover {
+    background: #341E42;
+    transform: scale(1.05);
 }
 
 .perfil-img{
     border-radius: 50%;
-    margin-left: 43%;
-    width: 15%;
-    height: 15%;
+    aspect-ratio: 1/1;
+    display: block;
+    margin: 0 auto;
+    object-fit: cover;
+    width: 20%;
+    height: auto;
+    min-width: 140px;
 }
 
 .first-paraf{
     text-align: center;
 }
 
-h2{
-    
-    color: white;
-}
-
-h3{
-    color: white;
-}
-
 /* Estilos de slider */
 .slider-wrapper {
     position: relative;
     display: flex;
+    flex-direction: column;
     align-items: center;
     gap: 10px;
     width: 100%;
@@ -170,17 +199,28 @@ h3{
     overflow: hidden;
     width: 100%;
     border-radius: 20px;
+    touch-action: pan-y;
 }
 
 .slider-track {
     display: flex;
     gap: 20px;
-    transition: transform 0.4s ease-in-out;
+    transition: transform 0.4s ease;
+    will-change: transform;
 }
 
 .slide-card {
-    min-width: 100%; /* 30% varias | 100% un slider */
+    flex: 0 0 100%;
+    width: 100%;
     box-sizing: border-box;
+}
+
+.slider-content-btn{
+    display: flex;
+    width: 100%;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
 }
 
 .slider-btn {
@@ -188,8 +228,8 @@ h3{
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: white;
     border-radius: 10px;
-    width: 40px;
-    height: 70px;
+    width: 60px;
+    height: 50px;
     cursor: pointer;
     font-size: 18px;
     transition: background 0.3s;
@@ -199,19 +239,41 @@ h3{
     background: #341E42;
 }
 
+
+.slider-indicators {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.slider-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.slider-dot.active {
+    background: #ffffff;
+    transform: scale(1.25);
+}
+
+
 .sobre_mi{
     display: flex;
     color:white;
     flex-direction: row;
-    gap: 20px;
+    gap: 2rem;
     align-items: center;
 }
 
-.sobre_mi_img{
-    
-    /*padding: 10px;*/
-    
-}
+/*.sobre_mi_img{
+    padding: 10px;
+}*/
 
 .sobre_mi_img img{
     width: 100%;
@@ -220,14 +282,11 @@ h3{
     box-shadow:  10px 10px 10px black;
     max-width: 400px;
     display: block;
-
    /* transform: rotate(10deg);*/
-    
 }
 
 .sobre_mi_text{
     width: 70%;
-    
 }
 
 footer{
@@ -279,79 +338,110 @@ a:hover .icon {
     transition: transform 0.2s;
 }
 
-
 /* Animaciones de la imagen*/
+.container-3D{
+    transform: rotate(10deg);
+    display: inline-block;
+}
 
-    .container-3D{
-        transform: rotate(10deg);
-        display: inline-block;
-    }
+/* El contenedor define la perspectiva 3D */
+.alt3D-container {
+    perspective: 1000px;
+    width: max-content;
+    max-width: 100%;  
+}
 
-    /* El contenedor define la perspectiva 3D */
-    .alt3D-container {
-      perspective: 1000px;
-      width: max-content;
-      max-width: 100%;
+.image-card {
+    display: inline-block;
+    width: 100%;
+    position: relative;
+    transition: transform 0.1s ease-out; /* Suaviza el movimiento */
+    transform-style: preserve-3d;
+    border-radius: 15px;
       
-    }
+    cursor: pointer;
+}
 
-    .image-card {
-        display: inline-block;
-        width: 100%;
-        position: relative;
-        transition: transform 0.1s ease-out; /* Suaviza el movimiento */
-        transform-style: preserve-3d;
-        border-radius: 15px;
-      
-        cursor: pointer;
-    }
+.image-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    border-radius: 15px;
+    pointer-events: none; /* Evita que la imagen interfiera con el mouse */
+    /*transform: translateZ(-50px)  rotate(30deg);*/
+}
 
-    .image-card img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: cover;
-      border-radius: 15px;
-      pointer-events: none; /* Evita que la imagen interfiera con el mouse */
-      /*transform: translateZ(-50px)  rotate(30deg);*/
-    }
+/* Brillo dinámico (Glow) */
+.image-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 15px;
+    background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.2) 0%, transparent 80%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
 
-    /* Brillo dinámico (Glow) */
-    .image-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 15px;
-      background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.2) 0%, transparent 80%);
-      opacity: 0;
-      transition: opacity 0.3s;
-      pointer-events: none;
-    }
-
-    .image-card:hover::after {
-      opacity: 1;
-    }
+.image-card:hover::after {
+    opacity: 1;
+}
 
 @media (max-width:768px){
+    body{
+        margin: 0 5px;
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    h1{
+       font-size: 50px; 
+    }
+
     .perfil-img{
         margin-left: 30%;
         width: 40%;
     }
 
+    .alt3D-container{
+        justify-content: center;
+        margin: 0 auto;
+    }
+
    .container_2col{
-    flex-direction: column;
-    gap: 10px;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .sobre_mi{
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2.5rem;
     }
 }
 
 @media (max-width:1024px){
     body{
-        padding-left: 10%;
-        padding-right: 10%;
+        margin: 5px 0;
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    h1{
+        font-size: 35px;
+    }
+
+    h2.subTitle{
+        font-size: 27px;
+    }
+
+    p{
+        font-size: 17px;
     }
 
     .wrapper{
-        padding: 0 5%;
+        padding: 0 10px;
     }
 
     #burgerBtn{
@@ -379,9 +469,7 @@ a:hover .icon {
         display: flex;
         flex-direction: column;
         align-items: center;
-        
         width: 100%;
-
         max-height: 0;
         overflow: hidden;
         opacity: 0;
@@ -396,7 +484,6 @@ a:hover .icon {
         opacity: 1;
         margin-top: 0;
         background-color: #341E42;
-        
         padding-bottom: 20px;
         padding-top: 20px;
         margin-left: 10px;
@@ -408,12 +495,21 @@ a:hover .icon {
 
     .sobre_mi{
         flex-direction: column;
-        justify-content: center;
+        justify-content: center; 
     }
 
     .sobre_mi_text{
         width: 100%;    
         text-align: center;
+    }
+
+    .sobre_mi_content{
+        margin-bottom: 70px;
+    }
+
+    .alt3D-container{
+        
+        justify-content: center;
     }
 
     .sobre_mi_img{
@@ -430,5 +526,11 @@ a:hover .icon {
         display: none;
     }
 
-    
+    #proyectosGrid.container_2col {
+        flex-direction: column;
+    }
+
+    #proyectosGrid.container_2col > .container {
+        flex: 1 1 100%;
+    }
 }

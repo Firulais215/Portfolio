@@ -1,0 +1,46 @@
+{
+  "proyectos": [
+    {
+      "id": "media-cinema",
+      "destacado": true,
+      "titulo": "Media Cinema",
+      "descripcion": "Aplicación web utilizando Spring Boot, permite la búsqueda de películas con la API \"OMDb API\".",
+      "tecnologias": ["Java", "Spring Boot", "HTML5", "CSS3", "REST API"],
+      "imagenes": [
+        {
+          "src": "assets/images/projects/media-cinema-home.webp",
+          "alt": "Vista principal del buscador Media Cinema",
+          "principal": true
+        }
+      ],
+      "enlaces": [
+        {
+          "tipo": "github",
+          "texto": "Github",
+          "url": "https://github.com/Firulais215/Media-Cinema"
+        }
+      ]
+    },
+    {
+      "id": "galaxy-berserker",
+      "destacado": true,
+      "titulo": "Galaxy Berserker",
+      "descripcion": "Proyecto de Angular, contiene un videojuego utilizando la API Phaser. Compite con tus amigos en un viaje galáctico.",
+      "tecnologias": ["TypeScript", "HTML5", "CSS3", "Phaser API"],
+      "imagenes": [
+        {
+          "src": "assets/images/projects/media-cinema-home.webp",
+          "alt": "Vista principal del buscador Media Cinema",
+          "principal": true
+        }
+      ],
+      "enlaces": [
+        {
+          "tipo": "github",
+          "texto": "Github",
+          "url": "https://github.com/Firulais215/Galaxy-berserker-angular"
+        }
+      ]
+    }
+  ]
+}
