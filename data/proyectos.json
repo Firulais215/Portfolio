@@ -8,7 +8,7 @@
       "tecnologias": ["Java", "Spring Boot", "HTML5", "CSS3", "REST API"],
       "imagenes": [
         {
-          "src": "../assets/images/projects/media-cinema-home.webp",
+          "src": "../assets/images/projects/banner_media_cinema.webp",
           "alt": "Vista principal del buscador Media Cinema",
           "principal": true
         }
