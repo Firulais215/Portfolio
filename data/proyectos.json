@@ -2,7 +2,7 @@
   "proyectos": [
     {
       "id": "media-cinema",
-      "destacado": true,
+      "categoria": "programacion",
       "titulo": "Media Cinema",
       "descripcion": "Aplicación web utilizando Spring Boot, permite la búsqueda de películas con la API \"OMDb API\". Almacenamiento de datos con MongoDB.",
       "tecnologias": ["Java", "Spring Boot", "HTML5", "CSS3", "REST API"],
@@ -24,14 +24,14 @@
     },
     {
       "id": "galaxy-berserker",
-      "destacado": true,
+      "categoria": "programacion",
       "titulo": "Galaxy Berserker",
       "descripcion": "Proyecto de Angular, contiene un videojuego utilizando la API Phaser. Compite con tus amigos en un viaje galáctico.",
       "tecnologias": ["TypeScript", "HTML5", "CSS3", "Phaser API", "Angular JS"],
       "imagenes": [
         {
-          "src": "assets/images/projects/galaxy-berserker.webp",
-          "alt": "Vista principal del buscador Media Cinema",
+          "src": "assets/images/projects/banner_galaxy_berserker.webp",
+          "alt": "Vista principal de Galaxy Berserker",
           "principal": true
         }
       ],
@@ -45,15 +45,37 @@
       ]
     },
     {
+      "id": "seshiria",
+      "categoria": "diseno",
+      "titulo": "Seshiria",
+      "descripcion": "Empresa especializada en jabones artesanales con ingredientes naturales.",
+      "tecnologias": ["GIMP", "Inkscape", "Identidad de marca"],
+      "imagenes": [
+        {
+          "src": "assets/images/projects/banner_seshiria.webp",
+          "alt": "Banner de Seshiria",
+          "principal": true
+        }
+      ],
+      "enlaces": [
+        {
+          "tipo": "web",
+          "texto": "Instagram",
+          "url": "https://www.instagram.com/seshiria.jabones/",
+          "icon":"../assets/images/icons/insta-white.webp"
+        }
+      ]
+    },
+    {
       "id": "mon-protocol",
-      "destacado": true,
+      "categoria": "programacion",
       "titulo": "M.O.N Protocol",
       "descripcion": "Proyecto web utilizando Angular, implementa un videojuego con tecnología Unity.",
       "tecnologias": ["Unity", "HTML5", "CSS3", "TypeScript","Angular JS"],
       "imagenes": [
         {
           "src": "assets/images/projects/mon-protocol.webp",
-          "alt": "Vista principal del buscador Media Cinema",
+          "alt": "Banner de M.O.N Protocol",
           "principal": true
         }
       ],
@@ -61,7 +83,7 @@
         {
           "tipo": "github",
           "texto": "Github",
-          "url": "https://github.com/Firulais215/Galaxy-berserker-angular",
+          "url": "https://github.com/Marc-Borrell/web-game",
           "icon":"../assets/images/icons/github-white.webp"
         },
         {

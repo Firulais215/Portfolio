@@ -26,9 +26,10 @@ body::before {
 }
 
 .wrapper{
-    max-width: 1520px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 0 25%;
+    padding: 0 clamp(16px, 6vw, 120px);
+    box-sizing: border-box;
 }
 
 h1{
@@ -160,6 +161,40 @@ a{
     min-width: 0;
 }
 
+.proyecto-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-footer-links {
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.links-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.card-link {
+    text-decoration: none;
+}
+
+.card-link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.card-link-icon {
+    width: 20px;
+    height: auto;
+    display: block;
+}
+
 .card-header-img {
     display: block;
     width: calc(100% + 50px); 
@@ -253,6 +288,14 @@ a{
     flex: 0 0 100%;
     width: 100%;
     box-sizing: border-box;
+}
+
+article span{
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    padding: 0.5rem 1rem;
+    width: auto;
 }
 
 .slider-content-btn{

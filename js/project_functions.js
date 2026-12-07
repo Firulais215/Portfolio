@@ -1,19 +1,22 @@
-window.onload= () =>{
-    // Creación de funciones del Menú hamburguesa
-    let burgerButton = document.getElementById("burgerBtn");
-    let navMenu = document.querySelector(".nav");
+document.addEventListener('DOMContentLoaded', () => {
+  // Menú hamburguesa
+  const burgerButton = document.getElementById('burgerBtn');
+  const navMenu = document.querySelector('.nav');
 
-    burgerButton.addEventListener("click",() => {
-        navMenu.classList.toggle('active');
+  if (burgerButton && navMenu) {
+    burgerButton.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
     });
+  }
 
-    // Actualización anual en Footer
-    let year = document.getElementById("year");
+  // Actualización anual en Footer
+  const year = document.getElementById('year');
+  if (year) {
     year.textContent = new Date().getFullYear();
+  }
 
-    cargarProyectos('../data/proyectos.json');
-
-}
+  cargarProyectos('../data/proyectos.json');
+});
 
 async function cargarProyectos(rutaJson) {
   const contenedor = document.getElementById('proyectosGrid');
@@ -30,9 +33,9 @@ async function cargarProyectos(rutaJson) {
 
     proyectos.forEach((proyecto) => {
       const card = document.createElement('div');
-      card.className = 'container';
+      card.className = 'container proyecto-card';
 
-      if (Array.isArray(proyecto.imagenes) && proyecto.imagenes.length > 0){
+      if (Array.isArray(proyecto.imagenes) && proyecto.imagenes.length > 0) {
         proyecto.imagenes.forEach((imagen) => {
           const img = document.createElement('img');
           img.src = typeof imagen === 'string' ? imagen : imagen.src;
@@ -43,7 +46,6 @@ async function cargarProyectos(rutaJson) {
           card.appendChild(img);
         });
       }
-      
 
       const titulo = document.createElement('h3');
       titulo.textContent = proyecto.titulo || '';
@@ -63,43 +65,45 @@ async function cargarProyectos(rutaJson) {
           badge.textContent = tech;
           techsContainer.appendChild(badge);
         });
-        
+
         card.appendChild(techsContainer);
       }
 
       if (Array.isArray(proyecto.enlaces) && proyecto.enlaces.length > 0) {
+        const footerLinks = document.createElement('div');
+        footerLinks.className = 'card-footer-links';
+
         const hr = document.createElement('hr');
-        card.appendChild(hr);
+        footerLinks.appendChild(hr);
 
         const linksBox = document.createElement('div');
-        linksBox.style.display = 'flex';
-        linksBox.style.flexWrap = 'wrap';
-        linksBox.style.gap = '12px';
-        linksBox.style.marginTop = '12px';
+        linksBox.className = 'links-box';
 
         proyecto.enlaces.forEach((enlace) => {
-            const a = document.createElement('a');
-            a.href = enlace.url || '#';
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-            a.style.textDecoration = 'none';
+          const a = document.createElement('a');
+          a.href = enlace.url || '#';
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'card-link';
 
+          const button = document.createElement('div');
+          button.className = 'btn card-link-btn';
+          button.textContent = enlace.texto || enlace.url || 'Enlace';
+
+          if (enlace.icon) {
             const img = document.createElement('img');
             img.src = enlace.icon;
-            img.style.width = '20px';
-
-            const button = document.createElement('div');
-            button.className = 'btn';
-            button.textContent = enlace.texto || enlace.url || 'Enlace';
-            button.style.gap = "5px";
-            
+            img.alt = '';
+            img.className = 'card-link-icon';
             button.appendChild(img);
-            a.appendChild(button);
-            
-            linksBox.appendChild(a);
+          }
+
+          a.appendChild(button);
+          linksBox.appendChild(a);
         });
 
-        card.appendChild(linksBox);
+        footerLinks.appendChild(linksBox);
+        card.appendChild(footerLinks);
       }
 
       contenedor.appendChild(card);
@@ -109,15 +113,14 @@ async function cargarProyectos(rutaJson) {
   }
 }
 
-// Control del Header dinámico
-window.addEventListener('scroll',() =>{
+// Control del Header dinámico (cuando decidas activarlo, mejor alternar una clase CSS)
+window.addEventListener('scroll', () => {
   const navbar = document.querySelector('.nav-container');
-  if(window.scrollY > 60){
-    
-    //navbar.style.backgroundColor = '#341E42';
-   
+  if (!navbar) return;
+
+  if (window.scrollY > 60) {
+    // navbar.classList.add('scrolled');
   } else {
-    //navbar.style.backgroundColor = 'transparent';
-    
+    // navbar.classList.remove('scrolled');
   }
-})
+});
